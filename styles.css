@@ -1,0 +1,81 @@
+/* --- Estilos Globales y de Navegación --- */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #2c3e50;
+    font-family: sans-serif;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+    padding: 20px;
+    background-color: #34495e;
+    border-radius: 8px;
+}
+
+.nav-item {
+    color: #ecf0f1;
+    text-decoration: none;
+    padding: 10px 15px;
+    font-size: 1.1em;
+    position: relative; /* Clave: Establece el contexto de posicionamiento para la tooltip */
+    transition: color 0.3s;
+    border-radius: 4px;
+}
+
+.nav-item:hover {
+    color: #f1c40f;
+}
+
+/* --- Estilos de la Tooltip (Tooltip UI) --- */
+
+.tooltip {
+    /* Posicionamiento y Apariencia */
+    position: absolute; /* Clave: Posiciona la tooltip en relación con .nav-item */
+    z-index: 10;
+    background-color: #f1c40f; /* Fondo amarillo */
+    color: #2c3e50;
+    text-align: center;
+    border-radius: 6px;
+    padding: 8px 12px;
+    min-width: 150px;
+    white-space: nowrap; /* Evita que el texto se rompa */
+
+    /* Posicionamiento SOBRE el elemento (lo que se pide) */
+    bottom: 150%; /* Coloca la tooltip muy por encima del elemento */
+    left: 50%; /* Centra la tooltip horizontalmente */
+    transform: translateX(-50%) scale(0.7); /* Empieza con una escala pequeña (para el efecto) */
+
+    /* Estado Inicial (Oculto) */
+    opacity: 0; /* Clave: Oculta la tooltip inicialmente */
+    visibility: hidden;
+    
+    /* Transición suave para la aparición */
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out, visibility 0.3s;
+}
+
+/* 1. Flecha o Triángulo (Hecho con CSS ::after) */
+.tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%; /* Coloca el triángulo en la parte inferior de la tooltip */
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    /* La base del triángulo coincide con el fondo de la tooltip */
+    border-color: #f1c40f transparent transparent transparent; 
+}
+
+/* --- Efecto HOVER (Aparición) --- */
+
+.nav-item:hover .tooltip {
+    /* Hace que la tooltip aparezca */
+    opacity: 1;
+    visibility: visible;
+    /* Hace que la tooltip escale y se deslice ligeramente para un efecto dinámico */
+    transform: translateX(-50%) scale(1) translateY(-10px); 
+}
